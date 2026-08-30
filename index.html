@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Def Works｜関わる全てに、選択肢の最大化を。【リニューアル参考デザイン案】</title>
+<meta name="description" content="Webマーケティング・HRコンサルティング・RPO・人材紹介。企業と人の選択肢を増やすDef Worksのコーポレートサイト。※本ページはリニューアル提案用の参考デザイン案（モック）です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#f7f9fb;
+  --base-tint:#eef3f9;
+  --ink:#0f1a2b;
+  --ink-weak:#5b6779;
+  --line:#dbe3ec;
+  --accent:#1e5eff;
+  --accent-deep:#1747c4;
+  --wm:rgba(15,26,43,.045);
+  --radius:14px;
+  --shadow:0 10px 34px rgba(15,26,43,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--base);color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:15.5px;line-height:1.9;letter-spacing:.03em;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.5;letter-spacing:.05em}
+.en{font-family:Montserrat,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:120px 0;overflow:hidden}
+
+/* 英字の透かし（シグネチャ1） */
+.wm{
+  position:absolute;top:28px;left:0;right:0;
+  font-family:Montserrat,sans-serif;font-weight:800;
+  font-size:clamp(72px,10vw,150px);line-height:1;letter-spacing:.02em;
+  color:var(--wm);user-select:none;pointer-events:none;white-space:nowrap;
+}
+.wm-in{max-width:1120px;margin:0 auto;padding:0 24px}
+.sec-label{
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:.35em;color:var(--accent);display:block;margin-bottom:14px;
+}
+.sec-title{font-size:clamp(24px,3.2vw,34px);font-weight:900;margin-bottom:18px}
+.sec-lead{color:var(--ink-weak);max-width:640px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,249,251,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;letter-spacing:.03em}
+.logo .mark{width:10px;height:10px;border-radius:3px 10px 10px 10px;background:#3aa876;flex:none}
+nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+nav a{font-family:Montserrat,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.18em}
+nav a:hover{color:var(--accent)}
+.btn{
+  display:inline-block;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;border-radius:999px;
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;letter-spacing:.08em;
+  padding:15px 36px;font-size:15px;transition:background .2s;
+}
+.btn:hover{background:var(--accent-deep)}
+.btn-s{padding:9px 22px;font-size:13px}
+.btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* hero */
+#hero{padding:130px 0 140px}
+#hero .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+#hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:900;margin-bottom:22px}
+.hero-sub{color:var(--ink-weak);font-size:16.5px;max-width:520px;margin-bottom:34px}
+.hero-note{font-size:12px;color:var(--ink-weak);margin-top:12px}
+/* 分岐線（シグネチャ2） */
+.branch{width:100%;height:auto;display:block}
+.branch path{
+  fill:none;stroke:var(--accent);stroke-width:1.6;
+  stroke-dasharray:820;stroke-dashoffset:820;
+  animation:draw 1.6s ease-out forwards;
+}
+.branch path:nth-of-type(2){animation-delay:.15s}
+.branch path:nth-of-type(3){animation-delay:.3s}
+.branch path:nth-of-type(4){animation-delay:.45s}
+.branch circle{fill:var(--accent);opacity:0;animation:dot .4s ease-out 1.7s forwards}
+.branch text{
+  font-family:"Noto Sans JP",sans-serif;font-size:11.5px;fill:var(--ink-weak);
+  opacity:0;animation:dot .5s ease-out 1.9s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes dot{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .branch path{animation:none;stroke-dashoffset:0}
+  .branch circle,.branch text{animation:none;opacity:1}
+  .rv{opacity:1 !important;transform:none !important}
+}
+
+/* company */
+#company{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.philosophy p{font-size:16px;margin-bottom:18px}
+.count-box{margin-top:30px}
+.count-box .v{
+  font-family:Montserrat,sans-serif;font-weight:800;font-size:64px;line-height:1.1;
+  color:var(--accent);font-variant-numeric:tabular-nums;
+}
+.count-box .l{font-size:13.5px;color:var(--ink-weak)}
+.company-table{width:100%;border-collapse:collapse}
+.company-table th,.company-table td{
+  text-align:left;font-size:14px;padding:15px 6px;border-bottom:1px solid var(--line);
+  vertical-align:top;font-weight:400;
+}
+.company-table th{width:110px;color:var(--ink-weak);font-weight:500}
+.ph{color:var(--ink-weak)}
+.ph small{font-size:11px}
+
+/* reveal（COMPANYの目覚め・シグネチャ3） */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.08s}
+.rv:nth-child(3){transition-delay:.16s}
+.rv:nth-child(4){transition-delay:.24s}
+
+/* business */
+.biz-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.biz{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 32px;box-shadow:var(--shadow);
+}
+#business .biz{background:var(--base)}
+.biz .no{
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:11.5px;
+  letter-spacing:.3em;color:var(--accent);display:block;margin-bottom:12px;
+}
+.biz h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.biz p{font-size:13.8px;color:var(--ink-weak);margin-bottom:14px}
+.biz .lp-note{
+  font-size:11.5px;color:var(--ink-weak);
+  border-top:1px solid var(--line);padding-top:12px;margin-bottom:0;
+}
+
+/* blog */
+#blog{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blog-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.post{
+  background:var(--base);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.post .thumb{
+  height:130px;background:linear-gradient(135deg,var(--base-tint),#dfe9f6);
+  display:flex;align-items:center;justify-content:center;
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.3em;color:var(--ink-weak);
+}
+.post .body{padding:20px 22px 22px}
+.post .date{font-family:Montserrat,sans-serif;font-size:11px;color:var(--ink-weak);letter-spacing:.1em;display:block;margin-bottom:8px}
+.post h3{font-size:15px;font-weight:700;line-height:1.7}
+.post .sample{font-size:10.5px;color:var(--ink-weak);display:block;margin-top:10px}
+.blog-note{font-size:12.5px;color:var(--ink-weak);margin-top:22px}
+
+/* recruit */
+#recruit{background:var(--ink);color:#f1f4f8;padding:96px 0}
+#recruit .wm{color:rgba(241,244,248,.05)}
+#recruit .sec-label{color:#7ea2ff}
+#recruit h2{font-size:clamp(22px,3vw,30px);font-weight:900;margin-bottom:14px}
+#recruit p{color:rgba(241,244,248,.72);margin-bottom:28px;max-width:560px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.contact-copy p{font-size:16px}
+.form{display:grid;gap:16px}
+.form label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.form input,.form textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-family:inherit;font-size:14px;padding:12px 14px;color:var(--ink);
+}
+.form input:focus,.form textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.form textarea{min-height:120px;resize:vertical}
+
+/* footer */
+footer{padding:44px 0 60px}
+.mock-disclaimer{
+  background:var(--base-tint);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 24px;font-size:12.5px;color:var(--ink-weak);margin-bottom:24px;
+}
+.copyright{font-family:Montserrat,sans-serif;font-size:11px;color:var(--ink-weak);text-align:center;letter-spacing:.15em}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;border-radius:10px;padding:13px 22px;
+  font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;
+  max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  #hero{padding:64px 0 72px}
+  #hero .hero-grid,.company-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .biz-cards{grid-template-columns:1fr}
+  .blog-cards{grid-template-columns:1fr}
+  nav a:not(.btn){display:none}
+  .wm{font-size:64px;top:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <span class="logo"><span class="mark"></span>Def Works</span>
+    <nav>
+      <a href="#company">COMPANY</a>
+      <a href="#business">BUSINESS</a>
+      <a href="#blog">BLOG</a>
+      <a href="#recruit">RECRUIT</a>
+      <button class="btn btn-s js-cta">まずは相談する</button>
+    </nav>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>関わる全てに、<br>選択肢の最大化を。</h1>
+      <p class="hero-sub">Webマーケティング、HRコンサルティング、RPO、人材紹介。Def Worksは、企業と人の選択肢を増やす4つの事業を展開しています。</p>
+      <button class="btn js-cta">まずは相談する</button>
+      <p class="hero-note">採用・人事・集客の課題、状況の整理からで構いません。</p>
+    </div>
+    <div aria-hidden="true">
+      <svg class="branch" viewBox="0 0 560 380">
+        <path d="M0 190 C 120 190, 150 190, 210 190 C 300 190, 340 70, 545 70"/>
+        <path d="M0 190 C 120 190, 150 190, 210 190 C 300 190, 340 150, 545 150"/>
+        <path d="M0 190 C 120 190, 150 190, 210 190 C 300 190, 340 230, 545 230"/>
+        <path d="M0 190 C 120 190, 150 190, 210 190 C 300 190, 340 310, 545 310"/>
+        <circle cx="545" cy="70" r="4"/>
+        <circle cx="545" cy="150" r="4"/>
+        <circle cx="545" cy="230" r="4"/>
+        <circle cx="545" cy="310" r="4"/>
+        <text x="420" y="56">Webマーケティング</text>
+        <text x="404" y="136">HRコンサルティング</text>
+        <text x="500" y="216">RPO</text>
+        <text x="464" y="296">人材紹介</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wm"><div class="wm-in en">COMPANY</div></div>
+  <div class="wrap">
+    <span class="sec-label">COMPANY</span>
+    <h2 class="sec-title">会社概要</h2>
+    <div class="company-grid">
+      <div class="philosophy">
+        <p class="rv">わたしたちは、採用・人事・マーケティングの支援会社です。</p>
+        <p class="rv">正解をひとつ売るのではなく、選べる道そのものを増やす。企業にも、働く人にも、「その手があったか」を届けることが、Def Worksの仕事です。</p>
+        <div class="count-box rv">
+          <span class="v num" id="bizCount" data-target="4">0</span>
+          <p class="l">つの事業領域で、課題の入口から出口までを支援します</p>
+        </div>
+      </div>
+      <table class="company-table">
+        <tr class="rv"><th>社名</th><td>Def Works株式会社</td></tr>
+        <tr class="rv"><th>事業内容</th><td>Webマーケティングサービス／HRコンサルティング／RPO（採用代行）／人材紹介サービス</td></tr>
+        <tr class="rv"><th>所在地</th><td class="ph">─<br><small>※原稿確定後に差し替え</small></td></tr>
+        <tr class="rv"><th>設立</th><td class="ph">─<br><small>※原稿確定後に差し替え</small></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wm"><div class="wm-in en">BUSINESS</div></div>
+  <div class="wrap">
+    <span class="sec-label">BUSINESS</span>
+    <h2 class="sec-title">4つの事業</h2>
+    <p class="sec-lead">集客から採用、定着まで。企業の「人」にまつわる課題を、入口から出口までひとつの窓口で支援します。</p>
+    <div class="biz-cards">
+      <div class="biz">
+        <span class="no">01 — MARKETING</span>
+        <h3>Webマーケティングサービス</h3>
+        <p>広告運用・SEO・SNSを軸に、集客の設計から実行までを伴走。採用マーケティングとの掛け合わせが強みです。</p>
+        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+      </div>
+      <div class="biz">
+        <span class="no">02 — HR CONSULTING</span>
+        <h3>HRコンサルティング</h3>
+        <p>採用戦略・人事制度・組織づくりを、現場に入り込んで設計。「決めて終わり」ではなく運用まで見届けます。</p>
+        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+      </div>
+      <div class="biz">
+        <span class="no">03 — RPO</span>
+        <h3>RPO（採用代行）</h3>
+        <p>母集団形成からスカウト、面接調整まで、採用実務を丸ごと代行。社内の工数を、判断と面接に集中させます。</p>
+        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+      </div>
+      <div class="biz">
+        <span class="no">04 — AGENT</span>
+        <h3>人材紹介サービス</h3>
+        <p>企業と候補者、双方の選択肢が増えるマッチングを。入社後の定着まで見据えたご紹介を行います。</p>
+        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wm"><div class="wm-in en">BLOG</div></div>
+  <div class="wrap">
+    <span class="sec-label">BLOG</span>
+    <h2 class="sec-title">ブログ</h2>
+    <div class="blog-cards">
+      <article class="post">
+        <div class="thumb en">ARTICLE</div>
+        <div class="body">
+          <span class="date en">2026.08</span>
+          <h3>採用市場の動向メモ</h3>
+          <span class="sample">※サンプル表示</span>
+        </div>
+      </article>
+      <article class="post">
+        <div class="thumb en">ARTICLE</div>
+        <div class="body">
+          <span class="date en">2026.08</span>
+          <h3>中小企業のためのRPO入門</h3>
+          <span class="sample">※サンプル表示</span>
+        </div>
+      </article>
+      <article class="post">
+        <div class="thumb en">ARTICLE</div>
+        <div class="body">
+          <span class="date en">2026.07</span>
+          <h3>求人広告と採用マーケティングの違い</h3>
+          <span class="sample">※サンプル表示</span>
+        </div>
+      </article>
+    </div>
+    <p class="blog-note">※ 実装時はWordPressの新着記事から自動で表示されます。</p>
+  </div>
+</section>
+
+<section id="recruit">
+  <div class="wm"><div class="wm-in en">RECRUIT</div></div>
+  <div class="wrap">
+    <span class="sec-label">RECRUIT</span>
+    <h2>選択肢を増やす側に、まわりませんか。</h2>
+    <p>Def Worksでは、いっしょに働く仲間を募集しています。募集職種や働き方は、採用専用ページでご案内予定です。</p>
+    <button class="btn btn-ghost js-cta">採用ページを見る（Notion・別ページ予定）</button>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wm"><div class="wm-in en">CONTACT</div></div>
+  <div class="wrap">
+    <span class="sec-label">CONTACT</span>
+    <h2 class="sec-title">お問い合わせ</h2>
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p>採用・人事・集客の悩みや課題、まずはご相談ください。「何から相談すればいいか分からない」段階からで大丈夫です。</p>
+      </div>
+      <form class="form" onsubmit="return false">
+        <div><label for="f1">貴社名</label><input id="f1" type="text" autocomplete="off"></div>
+        <div><label for="f2">ご担当者様</label><input id="f2" type="text" autocomplete="off"></div>
+        <div><label for="f3">メールアドレス</label><input id="f3" type="text" autocomplete="off"></div>
+        <div><label for="f4">ご相談・お問い合わせ内容</label><textarea id="f4"></textarea></div>
+        <div><button class="btn js-cta" type="button">送信する</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mock-disclaimer">
+      <strong>【ご提案用モックについて】</strong><br>
+      本ページは、Def Works様サイトリニューアルのご提案用に制作した参考デザイン案（モック）であり、公式ページではありません。会社概要の一部・ブログ記事はサンプル表示です。フォームは送信されません。
+    </div>
+    <p class="copyright">DEF WORKS — RENEWAL DESIGN MOCK, 2026</p>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+// COMPANYの目覚め（スクロール到達で1回だけ。プレビュー検証用に __demoReveal も用意）
+function runCount(el){
+  const target = +el.dataset.target;
+  const t0 = performance.now();
+  function tick(t){
+    const p = Math.min((t - t0) / 800, 1);
+    el.textContent = Math.round(target * p);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(()=>{ el.textContent = target; }, 900); // rAFが抑制される環境でも最終値を保証
+}
+let revealed = false;
+function reveal(){
+  if (revealed) return;
+  revealed = true;
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+  const c = document.getElementById('bizCount');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.textContent = c.dataset.target;
+  else runCount(c);
+}
+window.__demoReveal = reveal;
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ reveal(); io.disconnect(); } });
+  },{threshold:.25});
+  io.observe(document.getElementById('company'));
+} else { reveal(); }
+
+// CTA・送信はモックのため進まない
+let toastTimer;
+document.querySelectorAll('.js-cta').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t = document.getElementById('toast');
+    t.textContent = '本ページはご提案用モックのため、この先には進みません';
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'),2600);
+  });
+});
+</script>
+</body>
+</html>
