@@ -78,7 +78,7 @@ nav a:hover{color:var(--accent)}
 /* hero */
 #hero{padding:130px 0 140px}
 #hero .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-#hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:900;margin-bottom:22px}
+#hero h1{font-size:clamp(31px,4.8vw,56px);font-weight:900;margin-bottom:22px;letter-spacing:-.005em}
 .hero-sub{color:var(--ink-weak);font-size:16.5px;max-width:520px;margin-bottom:34px}
 .hero-note{font-size:12px;color:var(--ink-weak);margin-top:12px}
 /* 分岐線（シグネチャ2） */
@@ -203,7 +203,39 @@ footer{padding:44px 0 60px}
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* HADO風: ソリッド大英字見出し */
+.sec-head{margin-bottom:26px}
+.en-big{
+  font-family:Montserrat,sans-serif;font-weight:800;
+  font-size:clamp(38px,6.5vw,72px);line-height:1.05;letter-spacing:-.02em;
+  color:var(--ink);
+}
+.jp-label{
+  display:block;font-size:13px;font-weight:700;color:var(--accent);
+  letter-spacing:.18em;margin-top:12px;font-family:"Zen Kaku Gothic New",sans-serif;
+}
+.more{
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.25em;color:var(--accent);
+}
+.scroll-hint{
+  position:absolute;left:24px;bottom:28px;
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;
+  letter-spacing:.35em;color:var(--ink-weak);
+  writing-mode:vertical-rl;display:flex;align-items:center;gap:10px;
+}
+.scroll-hint::after{content:"";width:1px;height:52px;background:var(--accent)}
+#recruit .en-big{color:#f1f4f8}
+#recruit .r-copy{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(20px,2.6vw,28px);font-weight:900;color:#f1f4f8;margin:18px 0 10px}
+
+/* 写真（Unsplashフリー素材・実制作時に差し替え） */
+.photo{width:100%;border-radius:var(--radius);object-fit:cover;display:block;box-shadow:var(--shadow)}
+.company-photo{height:340px;margin-top:48px}
+.biz-photo{width:calc(100% + 64px);margin:-34px -32px 20px;height:150px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
 @media (max-width:900px){
+  .company-photo{height:220px}
   section{padding:72px 0}
   #hero{padding:64px 0 72px}
   #hero .hero-grid,.company-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
@@ -254,13 +286,12 @@ footer{padding:44px 0 60px}
       </svg>
     </div>
   </div>
+  <div class="scroll-hint" aria-hidden="true">SCROLL</div>
 </section>
 
 <section id="company">
-  <div class="wm"><div class="wm-in en">COMPANY</div></div>
   <div class="wrap">
-    <span class="sec-label">COMPANY</span>
-    <h2 class="sec-title">会社概要</h2>
+    <div class="sec-head"><h2 class="en-big">COMPANY</h2><span class="jp-label">会社概要</span></div>
     <div class="company-grid">
       <div class="philosophy">
         <p class="rv">わたしたちは、採用・人事・マーケティングの支援会社です。</p>
@@ -277,72 +308,73 @@ footer{padding:44px 0 60px}
         <tr class="rv"><th>設立</th><td class="ph">─<br><small>※原稿確定後に差し替え</small></td></tr>
       </table>
     </div>
+    <img class="photo company-photo" src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=1200&q=70" alt="オフィスで働くチームのイメージ" loading="lazy">
   </div>
 </section>
 
 <section id="business">
-  <div class="wm"><div class="wm-in en">BUSINESS</div></div>
   <div class="wrap">
-    <span class="sec-label">BUSINESS</span>
-    <h2 class="sec-title">4つの事業</h2>
+    <div class="sec-head"><h2 class="en-big">BUSINESS</h2><span class="jp-label">4つの事業</span></div>
     <p class="sec-lead">集客から採用、定着まで。企業の「人」にまつわる課題を、入口から出口までひとつの窓口で支援します。</p>
     <div class="biz-cards">
       <div class="biz">
+        <img class="biz-photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=70" alt="戦略を立てるワークショップのイメージ" loading="lazy">
         <span class="no">01 — MARKETING</span>
         <h3>Webマーケティングサービス</h3>
         <p>広告運用・SEO・SNSを軸に、集客の設計から実行までを伴走。採用マーケティングとの掛け合わせが強みです。</p>
-        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+        <p class="lp-note"><span class="more">VIEW MORE →</span>　サービス紹介LP（今後展開予定）</p>
       </div>
       <div class="biz">
+        <img class="biz-photo" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=70" alt="会議室でのミーティングのイメージ" loading="lazy">
         <span class="no">02 — HR CONSULTING</span>
         <h3>HRコンサルティング</h3>
         <p>採用戦略・人事制度・組織づくりを、現場に入り込んで設計。「決めて終わり」ではなく運用まで見届けます。</p>
-        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+        <p class="lp-note"><span class="more">VIEW MORE →</span>　サービス紹介LP（今後展開予定）</p>
       </div>
       <div class="biz">
+        <img class="biz-photo" src="https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=70" alt="オフィスで働く人々のイメージ" loading="lazy">
         <span class="no">03 — RPO</span>
         <h3>RPO（採用代行）</h3>
         <p>母集団形成からスカウト、面接調整まで、採用実務を丸ごと代行。社内の工数を、判断と面接に集中させます。</p>
-        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+        <p class="lp-note"><span class="more">VIEW MORE →</span>　サービス紹介LP（今後展開予定）</p>
       </div>
       <div class="biz">
+        <img class="biz-photo" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=70" alt="マッチング成立を喜ぶ二人のイメージ" loading="lazy">
         <span class="no">04 — AGENT</span>
         <h3>人材紹介サービス</h3>
         <p>企業と候補者、双方の選択肢が増えるマッチングを。入社後の定着まで見据えたご紹介を行います。</p>
-        <p class="lp-note">→ サービス紹介LPへ（今後展開予定）</p>
+        <p class="lp-note"><span class="more">VIEW MORE →</span>　サービス紹介LP（今後展開予定）</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="blog">
-  <div class="wm"><div class="wm-in en">BLOG</div></div>
   <div class="wrap">
-    <span class="sec-label">BLOG</span>
-    <h2 class="sec-title">ブログ</h2>
+    <div class="sec-head"><h2 class="en-big">BLOG</h2><span class="jp-label">ブログ</span></div>
     <div class="blog-cards">
       <article class="post">
-        <div class="thumb en">ARTICLE</div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=70" alt="記事イメージ" loading="lazy"></div>
         <div class="body">
           <span class="date en">2026.08</span>
           <h3>採用市場の動向メモ</h3>
-          <span class="sample">※サンプル表示</span>
+          <span class="more">VIEW MORE →</span><span class="sample">※サンプル表示</span>
         </div>
       </article>
       <article class="post">
-        <div class="thumb en">ARTICLE</div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=70" alt="記事イメージ" loading="lazy"></div>
         <div class="body">
           <span class="date en">2026.08</span>
           <h3>中小企業のためのRPO入門</h3>
-          <span class="sample">※サンプル表示</span>
+          <span class="more">VIEW MORE →</span><span class="sample">※サンプル表示</span>
         </div>
       </article>
       <article class="post">
-        <div class="thumb en">ARTICLE</div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=1200&q=70" alt="記事イメージ" loading="lazy"></div>
         <div class="body">
           <span class="date en">2026.07</span>
           <h3>求人広告と採用マーケティングの違い</h3>
-          <span class="sample">※サンプル表示</span>
+          <span class="more">VIEW MORE →</span><span class="sample">※サンプル表示</span>
         </div>
       </article>
     </div>
@@ -350,21 +382,18 @@ footer{padding:44px 0 60px}
   </div>
 </section>
 
-<section id="recruit">
-  <div class="wm"><div class="wm-in en">RECRUIT</div></div>
+<section id="recruit" style="background:linear-gradient(rgba(15,26,43,.86),rgba(15,26,43,.86)),url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70') center/cover">
   <div class="wrap">
-    <span class="sec-label">RECRUIT</span>
-    <h2>選択肢を増やす側に、まわりませんか。</h2>
+    <div class="sec-head"><h2 class="en-big">RECRUIT</h2><span class="jp-label">採用情報</span></div>
+    <p class="r-copy">選択肢を増やす側に、まわりませんか。</p>
     <p>Def Worksでは、いっしょに働く仲間を募集しています。募集職種や働き方は、採用専用ページでご案内予定です。</p>
     <button class="btn btn-ghost js-cta">採用ページを見る（Notion・別ページ予定）</button>
   </div>
 </section>
 
 <section id="contact">
-  <div class="wm"><div class="wm-in en">CONTACT</div></div>
   <div class="wrap">
-    <span class="sec-label">CONTACT</span>
-    <h2 class="sec-title">お問い合わせ</h2>
+    <div class="sec-head"><h2 class="en-big">CONTACT</h2><span class="jp-label">お問い合わせ</span></div>
     <div class="contact-grid">
       <div class="contact-copy">
         <p>採用・人事・集客の悩みや課題、まずはご相談ください。「何から相談すればいいか分からない」段階からで大丈夫です。</p>
@@ -384,7 +413,7 @@ footer{padding:44px 0 60px}
   <div class="wrap">
     <div class="mock-disclaimer">
       <strong>【ご提案用モックについて】</strong><br>
-      本ページは、Def Works様サイトリニューアルのご提案用に制作した参考デザイン案（モック）であり、公式ページではありません。会社概要の一部・ブログ記事はサンプル表示です。フォームは送信されません。
+      本ページは、Def Works様サイトリニューアルのご提案用に制作した参考デザイン案（モック）であり、公式ページではありません。会社概要の一部・ブログ記事はサンプル表示です。写真はイメージ（Unsplashのフリー素材）で、実制作時は貴社の素材・選定素材に差し替えます。フォームは送信されません。
     </div>
     <p class="copyright">DEF WORKS — RENEWAL DESIGN MOCK, 2026</p>
   </div>
